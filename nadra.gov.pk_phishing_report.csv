@@ -1,0 +1,4 @@
+Domain,IP,SSL Valid,SSL Issuer,Registrar,Registration Date,Email,Country,Simalrity Index,Key Word Matching
+nadra.com,3.33.251.168,No,N/A,"GoDaddy.com, LLC",1999-06-26 04:47:42,abuse@godaddy.com,US,21.39,No
+nadra.org,104.21.36.30,Yes,US,"Cloudflare, Inc.",1999-06-26 04:47:38,registrar-abuse@cloudflare.com,US,21.39,No
+nadra.net,15.197.142.173,No,N/A,"GoDaddy.com, LLC",1999-06-26 04:47:44,abuse@godaddy.com,US,4.84,No

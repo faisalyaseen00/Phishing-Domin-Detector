@@ -1,0 +1,110 @@
+/* Base Styling */
+body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #f4f4f4;
+    font-family: 'Poppins', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-x: hidden;
+}
+
+/* Gradient Text Animation */
+.animate-gradient {
+    background: linear-gradient(270deg, #6366f1, #8b5cf6, #ec4899, #6366f1);
+    background-size: 800% 800%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Fade In Animation */
+.animate-fade-in {
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Feature Cards */
+.feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+}
+
+/* Call-To-Action Button */
+.button-cta {
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.button-cta:hover {
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+    box-shadow: 0 0 25px rgba(236, 72, 153, 0.7);
+}
+
+/* Input Fields */
+input[type="text"] {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1rem;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    color: #f4f4f4;
+    backdrop-filter: blur(8px);
+    box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.05);
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+/* Footer */
+footer {
+    color: #888;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+footer a {
+    color: #8b5cf6;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #ec4899;
+}
+
+/* Optional Cyberpunk Headers */
+h1, h3 {
+    font-family: 'Orbitron', sans-serif;
+}

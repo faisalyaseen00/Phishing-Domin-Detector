@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Domain Detector</title>
+
+    <!-- Tailwind CSS for layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Poppins & Orbitron -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="w-full py-10 flex flex-col items-center animate-fade-in">
+        <div class="flex items-center gap-3 mb-3">
+            <span class="text-4xl md:text-5xl text-primary drop-shadow-lg"><i class="fa-solid fa-shield-halved"></i></span>
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight animate-gradient">
+                Phishing Domain Detector
+            </h1>
+        </div>
+        <p class="text-gray-400 text-base md:text-lg text-center max-w-xl px-4">Enter a domain to detect typosquatting, clones, and phishing risks in real-time.</p>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1 flex flex-col items-center justify-center px-4">
+
+        <!-- Scan Form -->
+        <form method="POST" action="/result" class="w-full max-w-md feature-card animate-fade-in">
+
+            <input type="text" name="domain" placeholder="Main domain (e.g., example.com)" required class="mb-3" />
+
+            <input type="text" name="keyword" placeholder="Keyword (e.g., paypal)" required />
+
+            <button type="submit" class="mt-4 button-cta w-full flex items-center justify-center gap-2">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Scan Now</span>
+            </button>
+
+        </form>
+
+        <!-- Features -->
+        <section class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl px-4 animate-fade-in">
+
+            <div class="feature-card flex flex-col items-center text-center">
+                <span class="text-primary text-4xl mb-3"><i class="fa-solid fa-bolt"></i></span>
+                <h3 class="font-semibold text-lg mb-2">Ultra Fast</h3>
+                <p class="text-gray-400 text-sm">Scan domains in milliseconds using real-time DNS, HTML, and visual checks.</p>
+            </div>
+
+            <div class="feature-card flex flex-col items-center text-center">
+                <span class="text-secondary text-4xl mb-3"><i class="fa-solid fa-shield-check"></i></span>
+                <h3 class="font-semibold text-lg mb-2">Highly Accurate</h3>
+                <p class="text-gray-400 text-sm">AI-driven analysis ensures the most reliable phishing detection possible.</p>
+            </div>
+
+            <div class="feature-card flex flex-col items-center text-center">
+                <span class="text-4xl text-white mb-3"><i class="fa-solid fa-lock"></i></span>
+                <h3 class="font-semibold text-lg mb-2">Secure & Private</h3>
+                <p class="text-gray-400 text-sm">No data is stored. All scans happen securely and anonymously in real-time.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full flex flex-col items-center text-sm mt-12 animate-fade-in">
+        <div class="flex items-center gap-2">
+            <span>Developed by Faisal Yaseen</span>
+            <a href="https://github.com/faisalyaseen" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+        <span class="mt-1">&copy; 2025 All rights reserved.</span>
+    </footer>
+
+</body>
+</html>
