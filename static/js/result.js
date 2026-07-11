@@ -7,12 +7,32 @@ function copyToClipboard(text) {
 
 const searchInput = document.getElementById('searchInput');
 const statusFilter = document.getElementById('statusFilter');
-const rows = document.querySelectorAll('tbody tr');
+const sortAsc = document.getElementById('sortAsc');
+const sortDesc = document.getElementById('sortDesc');
+const tbody = document.querySelector('tbody');
+const rows = Array.from(document.querySelectorAll('tbody tr'));
 
-searchInput.addEventListener('input', filterTable);
-statusFilter.addEventListener('change', filterTable);
+if (searchInput) {
+    searchInput.addEventListener('input', filterTable);
+}
+
+if (statusFilter) {
+    statusFilter.addEventListener('change', filterTable);
+}
+
+if (sortAsc) {
+    sortAsc.addEventListener('click', () => sortTable('asc'));
+}
+
+if (sortDesc) {
+    sortDesc.addEventListener('click', () => sortTable('desc'));
+}
 
 function filterTable() {
+    if (!searchInput || !statusFilter) {
+        return;
+    }
+
     const search = searchInput.value.toLowerCase();
     const status = statusFilter.value;
 
@@ -30,4 +50,19 @@ function filterTable() {
 
         row.style.display = (matchesSearch && matchesStatus) ? '' : 'none';
     });
+}
+
+function sortTable(direction) {
+    if (!tbody) {
+        return;
+    }
+
+    const sortedRows = [...rows].sort((leftRow, rightRow) => {
+        const leftValue = parseFloat(leftRow.dataset.sim || '0');
+        const rightValue = parseFloat(rightRow.dataset.sim || '0');
+        return direction === 'asc' ? leftValue - rightValue : rightValue - leftValue;
+    });
+
+    sortedRows.forEach(row => tbody.appendChild(row));
+    filterTable();
 }

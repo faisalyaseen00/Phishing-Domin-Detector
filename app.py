@@ -45,7 +45,7 @@ def result():
             results = []
 
     if not results:
-        return render_template("result.html", loading=True)
+        return render_template("result.html", loading=True, scanned_domain=domain, keyword=keyword)
 
     # Clean similarity values
     for res in results:
@@ -80,7 +80,8 @@ def result():
         loading=False,
         status=status,
         results=results,
-        keyword=keyword
+        keyword=keyword,
+        scanned_domain=domain
     )
 
 
