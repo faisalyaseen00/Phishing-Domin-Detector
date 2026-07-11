@@ -2,111 +2,203 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>SecureScan | Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Domain Detector | Home</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/script.js" defer></script>
 </head>
-<body class="bg-gradient-to-br from-gray-900 via-black to-gray-800 min-h-screen text-white">
-
-    <header class="w-full py-6">
-        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-3">
-                <span class="text-pink-500 text-3xl"><i class="fa-solid fa-shield-virus"></i></span>
-                <span class="text-2xl font-extrabold tracking-tight">SecureScan</span>
+<body class="site-shell text-white">
+    <header class="sticky top-0 z-40 page-shell-header">
+        <div class="page-header max-w-7xl mx-auto px-4">
+            <a href="#home" class="page-brand">
+                <span class="text-cyan-300 text-3xl"><i class="fa-solid fa-shield-virus"></i></span>
+                <span class="text-lg md:text-2xl font-bold tracking-[0.18em] uppercase text-center">Phishing Domain Detector</span>
             </a>
-            <nav class="hidden md:flex items-center gap-6 text-sm">
-                <a href="/" class="text-pink-300">Home</a>
-                <a href="/services" class="hover:text-pink-300">Services</a>
-                <a href="/malicious-link" class="hover:text-pink-300">Link Checker</a>
-                <a href="/contact" class="hover:text-pink-300">Contact</a>
+            <nav class="page-nav text-sm font-medium">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link">Contact</a>
             </nav>
         </div>
     </header>
 
-    <main class="flex-1 w-full">
-        <!-- Hero -->
-        <section class="relative overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
-                <div>
-                    <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">Protect your brand from phishing and malicious links</h1>
-                    <p class="text-gray-300 text-lg mb-6">AI-driven detection for typosquats, clones, and harmful URLs. Fast. Accurate. Private.</p>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <a href="/services" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg inline-flex items-center gap-2">
-                            <i class="fa-solid fa-rocket"></i>
-                            <span>Get Started</span>
+    <main class="site-main flex-1 w-full">
+        <section id="home" class="site-section min-h-screen flex items-center">
+            <div class="max-w-7xl mx-auto px-4 py-16 lg:py-20 grid lg:grid-cols-[1.15fr_0.85fr] gap-12 items-center">
+                <div class="space-y-8 animate-fade-in">
+                    <div class="section-kicker">AI Assisted Threat Analysis</div>
+                    <div class="space-y-4">
+                        <h1 class="section-title animate-gradient">Detect phishing domains before they damage trust.</h1>
+                        <p class="text-slate-300 text-base md:text-lg leading-8 max-w-2xl">
+                            A modular Flask application that combines visual similarity, text analysis, SSL inspection, WHOIS intelligence, DNS checks, and malicious link scanning to identify suspicious websites.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="/phishing" class="button-cta inline-flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Launch Scanner</span>
                         </a>
-                        <a href="/phishing" class="bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white font-semibold py-3 px-6 rounded-lg inline-flex items-center gap-2">
-                            <i class="fa-solid fa-fish"></i>
-                            <span>Scan a Domain</span>
+                        <a href="#services" class="inline-flex items-center justify-center gap-3 px-5 py-4 rounded-full border border-white/12 bg-white/5 text-slate-100 font-semibold hover:bg-white/10 transition">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>Explore Services</span>
                         </a>
                     </div>
-                </div>
-                <div class="glass rounded-2xl p-6 border border-gray-800">
-                    <div class="text-sm text-gray-400 mb-2">Live Preview</div>
-                    <div class="bg-black/40 rounded-lg p-4">
-                        <div class="flex items-center justify-between text-gray-400 text-xs mb-4">
-                            <span>example-login.com</span>
-                            <span class="text-red-400">High Risk</span>
+
+                    <div class="grid sm:grid-cols-3 gap-4 pt-2">
+                        <div class="scroll-metric rounded-2xl p-4">
+                            <div class="text-slate-400 text-sm">Detection Modes</div>
+                                <div class="text-xl font-bold text-white">8+</div>
                         </div>
-                        <div class="grid grid-cols-2 gap-3 text-sm">
-                            <div class="bg-gray-800/60 rounded-md p-3">
-                                <div class="text-gray-400">Similarity</div>
-                                <div class="text-2xl font-bold text-red-300">78%</div>
-                            </div>
-                            <div class="bg-gray-800/60 rounded-md p-3">
-                                <div class="text-gray-400">SSL</div>
-                                <div class="text-2xl font-bold text-yellow-300">Invalid</div>
-                            </div>
-                            <div class="bg-gray-800/60 rounded-md p-3">
-                                <div class="text-gray-400">WHOIS Age</div>
-                                <div class="text-2xl font-bold text-red-300">2d</div>
-                            </div>
-                            <div class="bg-gray-800/60 rounded-md p-3">
-                                <div class="text-gray-400">Blacklist</div>
-                                <div class="text-2xl font-bold text-green-300">Clean</div>
-                            </div>
+                        <div class="scroll-metric rounded-2xl p-4">
+                            <div class="text-slate-400 text-sm">Database</div>
+                            <div class="text-xl font-bold text-white">SQLite / MySQL</div>
+                        </div>
+                        <div class="scroll-metric rounded-2xl p-4">
+                            <div class="text-slate-400 text-sm">UI Flow</div>
+                            <div class="text-xl font-bold text-white">Single Page</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 animate-fade-in">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <div class="text-slate-400 text-sm">Sample Analysis</div>
+                            <div class="text-xl font-semibold text-white">example-login.com</div>
+                        </div>
+                        <div class="px-3 py-1 rounded-full bg-red-500/15 text-red-300 border border-red-400/20 text-sm font-semibold">High Risk</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="rounded-2xl bg-slate-950/60 border border-white/8 p-4">
+                            <div class="text-slate-400 text-sm">Similarity Score</div>
+                            <div class="text-3xl font-bold text-rose-300 mt-2">78%</div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950/60 border border-white/8 p-4">
+                            <div class="text-slate-400 text-sm">SSL</div>
+                            <div class="text-3xl font-bold text-amber-300 mt-2">Invalid</div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950/60 border border-white/8 p-4">
+                            <div class="text-slate-400 text-sm">WHOIS Age</div>
+                            <div class="text-3xl font-bold text-rose-300 mt-2">2d</div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950/60 border border-white/8 p-4">
+                            <div class="text-slate-400 text-sm">Verdict</div>
+                            <div class="text-3xl font-bold text-emerald-300 mt-2">Phishing</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 rounded-2xl border border-cyan-400/10 bg-cyan-400/5 p-4 text-sm text-slate-300 leading-7">
+                        Multi-layer detection correlates page content, branding cues, infrastructure signals, and malicious URL intelligence to reduce false positives.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="site-section min-h-screen flex items-center">
+            <div class="max-w-7xl mx-auto px-4 py-16 lg:py-20 w-full">
+                <div class="max-w-3xl mb-10 animate-fade-in">
+                    <div class="section-kicker">Services</div>
+                    <h2 class="section-title mt-3">Practical phishing analysis services.</h2>
+                    <p class="text-slate-300 mt-4 text-lg leading-8">
+                        Use the scanner, link checker, and reporting flow to review suspicious domains with visual, textual, infrastructure, and URL-based signals.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <a href="/phishing" class="feature-card p-7 group">
+                        <div class="text-cyan-300 text-3xl mb-4"><i class="fa-solid fa-fish"></i></div>
+                        <h3 class="text-2xl font-semibold mb-3">Phishing Domain Detection</h3>
+                        <p class="text-slate-300 leading-7">
+                            Compare suspicious domains against a target brand using similarity, visual, textual, SSL, DNS, and WHOIS signals.
+                        </p>
+                        <div class="mt-6 text-cyan-300 font-semibold inline-flex items-center gap-2 group-hover:gap-3 transition-all">
+                            Open scanner <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </a>
+
+                    <a href="/malicious-link" class="feature-card p-7 group">
+                        <div class="text-amber-300 text-3xl mb-4"><i class="fa-solid fa-link"></i></div>
+                        <h3 class="text-2xl font-semibold mb-3">Malicious Link Checker</h3>
+                        <p class="text-slate-300 leading-7">
+                            Validate URLs with the VirusTotal-backed module and surface suspicious or malicious indicators quickly.
+                        </p>
+                        <div class="mt-6 text-cyan-300 font-semibold inline-flex items-center gap-2 group-hover:gap-3 transition-all">
+                            Open checker <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </a>
+
+                    <div class="feature-card p-7 opacity-90">
+                        <div class="text-violet-300 text-3xl mb-4"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3 class="text-2xl font-semibold mb-3">Structured Reporting</h3>
+                        <p class="text-slate-300 leading-7">
+                            Results are organized into readable reports so the output can be used for analysis, demonstrations, and future enhancements.
+                        </p>
+                        <div class="mt-6 text-slate-400 font-semibold inline-flex items-center gap-2">
+                            Reporting ready <i class="fa-solid fa-circle-check"></i>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Trust / Logos -->
-        <section class="py-10 border-t border-gray-800">
-            <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 items-center opacity-70">
-                <div class="text-center text-gray-400 text-sm">Secure by Design</div>
-                <div class="text-center text-gray-400 text-sm">AI Powered</div>
-                <div class="text-center text-gray-400 text-sm">Privacy First</div>
-                <div class="text-center text-gray-400 text-sm">99.9% Uptime</div>
-            </div>
-        </section>
+        <section id="contact" class="site-section min-h-screen flex items-center">
+            <div class="max-w-7xl mx-auto px-4 py-16 lg:py-20 w-full grid lg:grid-cols-[0.9fr_1.1fr] gap-8 items-start">
+                <div class="animate-fade-in">
+                    <div class="section-kicker">Contact</div>
+                    <h2 class="section-title mt-3 whitespace-nowrap">Contact and support.</h2>
+                    <p class="text-slate-300 mt-4 text-lg leading-8 max-w-xl">
+                        Reach out for project questions, feedback, or collaboration requests.
+                    </p>
 
-        <!-- Features -->
-        <section class="py-14">
-            <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-6">
-                <div class="feature-card p-6">
-                    <div class="text-3xl text-primary mb-3"><i class="fa-solid fa-bolt"></i></div>
-                    <div class="text-lg font-semibold mb-1">Lightning Fast</div>
-                    <p class="text-gray-400 text-sm">Multi-signal analysis completes in seconds with minimal overhead.</p>
+                    <div class="mt-8 glass-card p-5 md:p-6 contact-details-table max-w-xl mx-auto">
+                        <div class="contact-details-row">
+                            <div class="contact-details-label">Email</div>
+                            <div class="contact-details-value">Add your preferred contact email or business inbox here.</div>
+                        </div>
+                        <div class="contact-details-row">
+                            <div class="contact-details-label">GitHub</div>
+                            <div class="contact-details-value">
+                                <a href="https://github.com/faisalyaseen00" target="_blank" rel="noopener noreferrer" class="hover:text-pink-300 transition">
+                                    github.com/faisalyaseen00
+                                </a>
+                            </div>
+                        </div>
+                        <div class="contact-details-row">
+                            <div class="contact-details-label">Support</div>
+                            <div class="contact-details-value">Use the form on the right for questions, feedback, or collaboration requests.</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="feature-card p-6">
-                    <div class="text-3xl text-secondary mb-3"><i class="fa-solid fa-shield"></i></div>
-                    <div class="text-lg font-semibold mb-1">Enterprise-Grade</div>
-                    <p class="text-gray-400 text-sm">Robust checks including SSL, WHOIS, DNS, visual, and content.</p>
-                </div>
-                <div class="feature-card p-6">
-                    <div class="text-3xl text-green-400 mb-3"><i class="fa-solid fa-lock"></i></div>
-                    <div class="text-lg font-semibold mb-1">Private by Default</div>
-                    <p class="text-gray-400 text-sm">We don’t store your inputs; scans are ephemeral and secure.</p>
-                </div>
+
+                <form method="POST" action="#" class="glass-card p-6 md:p-8 animate-fade-in">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <input type="text" name="name" placeholder="Your name" required>
+                        <input type="email" name="email" placeholder="Your email" required>
+                    </div>
+                    <input type="text" name="subject" placeholder="Subject" required class="mt-4">
+                    <textarea name="message" rows="6" placeholder="Your message" required class="mt-4"></textarea>
+                    <button type="submit" class="button-cta mt-5 w-full md:w-auto inline-flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Send Message</span>
+                    </button>
+                </form>
             </div>
         </section>
     </main>
 
-    <footer class="w-full py-6 mt-12 text-center text-gray-500 text-sm">
-        Developed by Faisal Yaseen <a href="https://github.com/faisalyaseen" target="_blank" class="hover:text-pink-400"><i class="fab fa-github"></i></a> | &copy; 2025
+    <footer class="w-full py-8 border-t border-white/8 bg-slate-950/50 text-center">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
+            <span>Developed by Faisal Yaseen</span>
+            <a href="https://github.com/faisalyaseen00" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2">
+                <i class="fab fa-github"></i>
+                <span>faisalyaseen00</span>
+            </a>
+            <span class="hidden sm:inline text-slate-500">|</span>
+            <span>&copy; 2025</span>
+        </div>
     </footer>
 
 </body>

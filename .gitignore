@@ -55,6 +55,7 @@ phishing_db.sqlite
 phishing_report*.csv
 screenshots/
 logos/
+.private/user-flow-detection-pipeline.md
 
 # Bundled native binaries and other generated runtime files
 *.dll

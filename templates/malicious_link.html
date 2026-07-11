@@ -2,73 +2,114 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Malicious Link Detector</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Domain Detector | Link Checker</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/static/css/style.css">
-    <style>
-        .glass { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px); }
-    </style>
-    </head>
-<body class="bg-gradient-to-br from-gray-900 via-black to-gray-800 min-h-screen text-white">
-
-    <header class="w-full py-8 flex flex-col items-center">
-        <div class="flex items-center gap-3 mb-2">
-            <span class="text-pink-500 text-4xl"><i class="fa-solid fa-biohazard"></i></span>
-            <span class="text-3xl md:text-4xl font-extrabold tracking-tight">Malicious Link Detector</span>
+    <script src="/static/js/script.js" defer></script>
+</head>
+<body class="site-shell page-link text-white">
+    <header class="sticky top-0 z-40 page-shell-header">
+        <div class="page-header max-w-7xl mx-auto px-4">
+            <a href="/" class="page-brand">
+                <span class="text-amber-300 text-3xl"><i class="fa-solid fa-biohazard"></i></span>
+                <span class="text-lg md:text-2xl font-bold tracking-[0.18em] uppercase">Phishing Domain Detector</span>
+            </a>
+            <nav class="page-nav text-sm font-medium">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/services" class="nav-link">Services</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </nav>
         </div>
-        <p class="text-gray-400 text-base md:text-lg">VirusTotal-powered URL risk analysis</p>
     </header>
 
-    <main class="flex-1 flex flex-col items-center px-4 w-full">
-        <form method="POST" class="w-full max-w-2xl feature-card">
-            <div class="flex gap-3">
-                <input type="url" name="url" value="{{ url }}" placeholder="https://example.com/suspicious" required class="flex-1" />
-                <button type="submit" class="button-cta flex items-center gap-2"><i class="fa-solid fa-magnifying-glass"></i><span>Analyze</span></button>
-            </div>
-        </form>
+    <main class="site-main flex-1 w-full">
+        <section class="site-section min-h-screen flex items-center">
+            <div class="max-w-7xl mx-auto px-4 py-16 lg:py-20 w-full grid lg:grid-cols-[0.95fr_1.05fr] gap-8 items-start">
+                <div class="page-hero-copy animate-fade-in">
+                    <div class="section-kicker">Link Checker</div>
+                    <h1 class="section-title mt-3">VirusTotal-backed URL risk analysis.</h1>
+                    <p class="text-slate-300 mt-4 text-base leading-8">
+                        Enter a suspicious link to inspect threat signals and validate how the URL is classified across detection engines.
+                    </p>
 
-        {% if error %}
-        <div class="w-full max-w-2xl mt-6 glass p-4 rounded-lg border-l-4 border-red-500">
-            <div class="text-red-300 font-semibold">{{ error }}</div>
-        </div>
-        {% endif %}
+                    <div class="mt-8 grid grid-cols-2 gap-4">
+                        <div class="scroll-metric rounded-2xl p-4">
+                            <div class="text-slate-400 text-sm">Focus</div>
+                            <div class="text-xl font-bold text-white mt-1">URL Intelligence</div>
+                        </div>
+                        <div class="scroll-metric rounded-2xl p-4">
+                            <div class="text-slate-400 text-sm">Output</div>
+                            <div class="text-xl font-bold text-white mt-1">Risk Summary</div>
+                        </div>
+                    </div>
+                </div>
 
-        {% if vt %}
-        <section class="w-full max-w-2xl mt-6 grid grid-cols-2 gap-4">
-            <div class="glass p-4 rounded-lg">
-                <div class="text-sm text-gray-400">Malicious</div>
-                <div class="text-2xl font-bold text-red-400">{{ vt.malicious }}</div>
-            </div>
-            <div class="glass p-4 rounded-lg">
-                <div class="text-sm text-gray-400">Suspicious</div>
-                <div class="text-2xl font-bold text-yellow-300">{{ vt.suspicious }}</div>
-            </div>
-            <div class="glass p-4 rounded-lg">
-                <div class="text-sm text-gray-400">Harmless</div>
-                <div class="text-2xl font-bold text-green-400">{{ vt.harmless }}</div>
-            </div>
-            <div class="glass p-4 rounded-lg">
-                <div class="text-sm text-gray-400">Undetected</div>
-                <div class="text-2xl font-bold text-blue-300">{{ vt.undetected }}</div>
+                <div class="space-y-6 animate-fade-in">
+                    <form method="POST" class="glass-card p-6 md:p-8">
+                        <div class="text-xs uppercase tracking-[0.2em] text-slate-400 mb-4">Analyze URL</div>
+                        <div class="flex flex-col md:flex-row gap-3">
+                            <input type="url" name="url" value="{{ url }}" placeholder="https://example.com/suspicious" required class="flex-1">
+                            <button type="submit" class="button-cta flex items-center justify-center gap-2 whitespace-nowrap">
+                                <i class="fa-solid fa-magnifying-glass"></i><span>Analyze</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    {% if error %}
+                    <div class="glass-card p-4 border-l-4 border-red-500">
+                        <div class="text-red-300 font-semibold">{{ error }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if vt %}
+                    <section class="grid grid-cols-2 gap-4">
+                        <div class="result-grid-card p-5">
+                            <div class="text-sm text-slate-400">Malicious</div>
+                            <div class="text-3xl font-bold text-red-400 mt-2">{{ vt.malicious }}</div>
+                        </div>
+                        <div class="result-grid-card p-5">
+                            <div class="text-sm text-slate-400">Suspicious</div>
+                            <div class="text-3xl font-bold text-yellow-300 mt-2">{{ vt.suspicious }}</div>
+                        </div>
+                        <div class="result-grid-card p-5">
+                            <div class="text-sm text-slate-400">Harmless</div>
+                            <div class="text-3xl font-bold text-green-400 mt-2">{{ vt.harmless }}</div>
+                        </div>
+                        <div class="result-grid-card p-5">
+                            <div class="text-sm text-slate-400">Undetected</div>
+                            <div class="text-3xl font-bold text-cyan-300 mt-2">{{ vt.undetected }}</div>
+                        </div>
+                    </section>
+                    <div class="text-sm text-slate-400">Scan ID: {{ vt.scan_id }}</div>
+                    {% endif %}
+
+                    <div>
+                        <a href="/" class="inline-flex items-center gap-3 px-5 py-4 rounded-full border border-white/12 bg-white/5 text-slate-100 font-semibold hover:bg-white/10 transition">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back to Home</span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </section>
-
-        <div class="mt-6 text-sm text-gray-400">Scan ID: {{ vt.scan_id }}</div>
-        {% endif %}
-
-        <div class="mt-10">
-            <a href="/" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg flex items-center gap-2 transition duration-300">
-                <i class="fa-solid fa-arrow-left"></i> Back to Home
-            </a>
-        </div>
     </main>
 
-    <footer class="w-full py-6 mt-12 text-center text-gray-500 text-sm">
-        Developed by Faisal Yaseen <a href="https://github.com/faisalyaseen" target="_blank" class="hover:text-pink-400"><i class="fab fa-github"></i></a> | &copy; 2025
+    <footer class="w-full py-8 border-t border-white/8 bg-slate-950/50 text-center">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
+            <span>Developed by Faisal Yaseen</span>
+            <a href="https://github.com/faisalyaseen00" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2">
+                <i class="fab fa-github"></i>
+                <span>faisalyaseen00</span>
+            </a>
+            <span class="hidden sm:inline text-slate-500">|</span>
+            <span>&copy; 2025</span>
+        </div>
     </footer>
+
+    <div id="toast" class="toast">Copied to clipboard!</div>
+    <script src="/static/js/result.js"></script>
 </body>
 </html>
-
-
