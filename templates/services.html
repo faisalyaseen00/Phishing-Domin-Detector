@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SecureScan | Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-black to-gray-800 min-h-screen text-white">
+
+    <header class="w-full py-6">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <span class="text-pink-500 text-3xl"><i class="fa-solid fa-shield-virus"></i></span>
+                <span class="text-2xl font-extrabold tracking-tight">SecureScan</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm">
+                <a href="/" class="hover:text-pink-300">Home</a>
+                <a href="/services" class="text-pink-300">Services</a>
+                <a href="/malicious-link" class="hover:text-pink-300">Link Checker</a>
+                <a href="/contact" class="hover:text-pink-300">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full">
+        <section class="max-w-7xl mx-auto px-4 py-10">
+            <div class="mb-8">
+                <h1 class="text-3xl md:text-4xl font-extrabold">Our Services</h1>
+                <p class="text-gray-300 mt-2">Choose a service to begin. Each tool is optimized for speed and accuracy.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="/phishing" class="feature-card p-6 flex flex-col gap-3 items-start">
+                    <div class="text-3xl text-green-400"><i class="fa-solid fa-fish"></i></div>
+                    <div class="text-xl font-semibold">Phishing Domain Detection</div>
+                    <p class="text-gray-300 text-sm">Scan for typosquats and cloned domains using multi-signal analysis.</p>
+                    <span class="mt-2 inline-flex items-center gap-2 text-pink-300">Open <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+                <a href="/malicious-link" class="feature-card p-6 flex flex-col gap-3 items-start">
+                    <div class="text-3xl text-yellow-300"><i class="fa-solid fa-link"></i></div>
+                    <div class="text-xl font-semibold">Malicious Link Checker</div>
+                    <p class="text-gray-300 text-sm">Analyze a URL and view detections from multiple engines.</p>
+                    <span class="mt-2 inline-flex items-center gap-2 text-pink-300">Open <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+                <div class="feature-card p-6 flex flex-col gap-3 items-start opacity-60 cursor-not-allowed">
+                    <div class="text-3xl text-blue-300"><i class="fa-solid fa-toolbox"></i></div>
+                    <div class="text-xl font-semibold">Coming Soon</div>
+                    <p class="text-gray-300 text-sm">A third service will appear here. Not yet available.</p>
+                    <span class="mt-2 inline-flex items-center gap-2">Unavailable</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full py-6 mt-12 text-center text-gray-500 text-sm">
+        Developed by Faisal Yaseen <a href="https://github.com/faisalyaseen" target="_blank" class="hover:text-pink-400"><i class="fab fa-github"></i></a> | &copy; 2025
+    </footer>
+
+</body>
+</html>
+
+

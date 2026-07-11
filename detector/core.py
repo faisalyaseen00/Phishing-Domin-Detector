@@ -8,7 +8,7 @@ from .check_similarity import compare_sites
 from database import save_comparison_score, get_saved_score
 import datetime
 
-def run_detector(domain: str, keyword: str, mode: str = "nomal") -> str:
+def run_detector(domain: str, keyword: str, mode: str = "normal") -> str:
     domain_generated = generate_typosquats(domain, keyword)
     dns_result = get_live_domain_parallel(domain_generated)
 

@@ -1,5 +1,5 @@
 from fuzzywuzzy import fuzz
-import fuzzy
+from metaphone import doublemetaphone
 
 def compare_brand_name(main_brand, phish_brand):
     """
@@ -32,17 +32,11 @@ def compare_brand_name(main_brand, phish_brand):
     fuzzy_score = fuzz.ratio(main_brand, phish_brand) / 100
 
     # Phonetic Matching (Double Metaphone)
-    dmeta = fuzzy.DMetaphone()
-    main_codes = dmeta(main_brand_ascii)
-    phish_codes = dmeta(phish_brand_ascii)
+    main_codes = doublemetaphone(main_brand_ascii)
+    phish_codes = doublemetaphone(phish_brand_ascii)
 
-    # Check if any phonetic code matches
-    phonetic_match = 0
-    for code1 in main_codes:
-        for code2 in phish_codes:
-            if code1 is not None and code2 is not None and code1 == code2:
-                phonetic_match = 1
-                break
+    phonetic_match = 1 if any(code1 and code2 and code1 == code2 
+                              for code1 in main_codes for code2 in phish_codes) else 0
 
     # Weighted Final Score
     final_score = (0.5 * fuzzy_score) + (0.25 * exact_match) + (0.25 * phonetic_match)

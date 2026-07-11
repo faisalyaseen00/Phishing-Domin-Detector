@@ -30,6 +30,10 @@
                 <option value="suspicious">Suspicious</option>
                 <option value="phishing">Phishing</option>
             </select>
+            <div class="flex gap-2">
+                <button id="sortAsc" class="px-4 py-2 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700">Sort ↑</button>
+                <button id="sortDesc" class="px-4 py-2 rounded bg-gray-800 hover:bg-gray-700 border border-gray-700">Sort ↓</button>
+            </div>
         </div>
 
         <!-- Status Box -->
@@ -74,7 +78,7 @@
                 </thead>
                 <tbody>
                     {% for row in results %}
-                    <tr class="hover:bg-gray-700 {% if row.status == 'phishing' %}bg-gradient-to-r from-red-800 to-red-900 animate-pulse{% endif %}">
+                    <tr class="hover:bg-gray-700 {% if row.status == 'phishing' %}bg-gradient-to-r from-red-800 to-red-900 animate-pulse{% endif %}" data-status="{{ row.status }}" data-sim="{{ row.similarity }}">
                         <td class="py-2 px-4">{{ row.domain }}</td>
                         <td class="py-2 px-4">{{ row.ip }}</td>
                         <td class="py-2 px-4">
@@ -90,7 +94,15 @@
                         <td class="py-2 px-4">{{ row.email }}</td>
                         <td class="py-2 px-4">{{ row.country }}</td>
                         <td class="py-2 px-4">
-                            <span class="inline-block px-2 py-1 rounded-full {% if row.similarity >= 80 %}bg-green-700 text-green-200{% elif row.similarity >=50 %}bg-yellow-700 text-yellow-200{% else %}bg-red-700 text-red-200{% endif %}">{{ row.similarity }}%</span>
+                            {% set sim = row.similarity|float %}
+                            {% if sim > 65 %}
+                                {% set badge = 'bg-red-700 text-red-200' %}
+                            {% elif sim >= 30 %}
+                                {% set badge = 'bg-yellow-700 text-yellow-200' %}
+                            {% else %}
+                                {% set badge = 'bg-green-700 text-green-200' %}
+                            {% endif %}
+                            <span class="inline-block px-2 py-1 rounded-full {{ badge }}">{{ row.similarity }}%</span>
                         </td>
                         <td class="py-2 px-4">{% if keyword in row.domain %}<span class="text-pink-400 font-bold">Yes</span>{% else %}No{% endif %}</td>
                         <td class="py-2 px-4"><a href="http://{{ row.domain }}" target="_blank" class="text-blue-400 hover:underline">Visit</a></td>

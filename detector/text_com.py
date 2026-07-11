@@ -8,8 +8,21 @@ from fuzzywuzzy import fuzz
 # pip install fuzzywuzzy python-Levenshtein
 # nltk.download('stopwords')
 
+# Lightweight fallback stopword list to avoid runtime NLTK downloads
+_FALLBACK_STOPWORDS = {
+    "a","an","and","are","as","at","be","but","by","for","if","in","into","is","it","no","not",
+    "of","on","or","such","that","the","their","then","there","these","they","this","to","was","will","with"
+}
+
+def _get_stopwords():
+    try:
+        return set(stopwords.words('english'))
+    except LookupError:
+        # Avoid crashing if NLTK data is missing
+        return _FALLBACK_STOPWORDS
+
 def compare_text_advanced(main_text, phish_text):
-    stop_words = set(stopwords.words('english'))
+    stop_words = _get_stopwords()
     stemmer = PorterStemmer()
 
     def preprocess(text):

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SecureScan | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-black to-gray-800 min-h-screen text-white">
+
+    <header class="w-full py-6">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <span class="text-pink-500 text-3xl"><i class="fa-solid fa-shield-virus"></i></span>
+                <span class="text-2xl font-extrabold tracking-tight">SecureScan</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm">
+                <a href="/" class="text-pink-300">Home</a>
+                <a href="/services" class="hover:text-pink-300">Services</a>
+                <a href="/malicious-link" class="hover:text-pink-300">Link Checker</a>
+                <a href="/contact" class="hover:text-pink-300">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full">
+        <!-- Hero -->
+        <section class="relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">Protect your brand from phishing and malicious links</h1>
+                    <p class="text-gray-300 text-lg mb-6">AI-driven detection for typosquats, clones, and harmful URLs. Fast. Accurate. Private.</p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="/services" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg inline-flex items-center gap-2">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span>Get Started</span>
+                        </a>
+                        <a href="/phishing" class="bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white font-semibold py-3 px-6 rounded-lg inline-flex items-center gap-2">
+                            <i class="fa-solid fa-fish"></i>
+                            <span>Scan a Domain</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-6 border border-gray-800">
+                    <div class="text-sm text-gray-400 mb-2">Live Preview</div>
+                    <div class="bg-black/40 rounded-lg p-4">
+                        <div class="flex items-center justify-between text-gray-400 text-xs mb-4">
+                            <span>example-login.com</span>
+                            <span class="text-red-400">High Risk</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div class="bg-gray-800/60 rounded-md p-3">
+                                <div class="text-gray-400">Similarity</div>
+                                <div class="text-2xl font-bold text-red-300">78%</div>
+                            </div>
+                            <div class="bg-gray-800/60 rounded-md p-3">
+                                <div class="text-gray-400">SSL</div>
+                                <div class="text-2xl font-bold text-yellow-300">Invalid</div>
+                            </div>
+                            <div class="bg-gray-800/60 rounded-md p-3">
+                                <div class="text-gray-400">WHOIS Age</div>
+                                <div class="text-2xl font-bold text-red-300">2d</div>
+                            </div>
+                            <div class="bg-gray-800/60 rounded-md p-3">
+                                <div class="text-gray-400">Blacklist</div>
+                                <div class="text-2xl font-bold text-green-300">Clean</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust / Logos -->
+        <section class="py-10 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 items-center opacity-70">
+                <div class="text-center text-gray-400 text-sm">Secure by Design</div>
+                <div class="text-center text-gray-400 text-sm">AI Powered</div>
+                <div class="text-center text-gray-400 text-sm">Privacy First</div>
+                <div class="text-center text-gray-400 text-sm">99.9% Uptime</div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="py-14">
+            <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-6">
+                <div class="feature-card p-6">
+                    <div class="text-3xl text-primary mb-3"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="text-lg font-semibold mb-1">Lightning Fast</div>
+                    <p class="text-gray-400 text-sm">Multi-signal analysis completes in seconds with minimal overhead.</p>
+                </div>
+                <div class="feature-card p-6">
+                    <div class="text-3xl text-secondary mb-3"><i class="fa-solid fa-shield"></i></div>
+                    <div class="text-lg font-semibold mb-1">Enterprise-Grade</div>
+                    <p class="text-gray-400 text-sm">Robust checks including SSL, WHOIS, DNS, visual, and content.</p>
+                </div>
+                <div class="feature-card p-6">
+                    <div class="text-3xl text-green-400 mb-3"><i class="fa-solid fa-lock"></i></div>
+                    <div class="text-lg font-semibold mb-1">Private by Default</div>
+                    <p class="text-gray-400 text-sm">We don’t store your inputs; scans are ephemeral and secure.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full py-6 mt-12 text-center text-gray-500 text-sm">
+        Developed by Faisal Yaseen <a href="https://github.com/faisalyaseen" target="_blank" class="hover:text-pink-400"><i class="fab fa-github"></i></a> | &copy; 2025
+    </footer>
+
+</body>
+</html>
+
+

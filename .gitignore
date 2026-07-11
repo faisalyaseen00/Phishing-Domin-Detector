@@ -1,19 +1,61 @@
-node_modules/ 
-npm-debug.log* 
-yarn-error.log* 
-__pycache__/ 
-*.py[cod] 
-.env 
-.Python 
-.DS_Store 
-Thumbs.db 
-.vscode/ 
-.idea/ 
-*.swp 
-dist/ 
-build/ 
-*.egg-info/ 
-coverage/ 
-coverage.xml 
-coverage-html/ 
-pip-wheel-metadata/ 
+# Python bytecode and caches
+__pycache__/
+__pycache__*/
+*.py[cod]
+*.pyd
+*.pyo
+*.py,cover
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+coverage.xml
+coverage-html/
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.Python
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Node / front-end tooling
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Local environment files and secrets
+.env
+.env.*
+*.local
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Project runtime artifacts and data exports
+*.db
+*.sqlite
+*.sqlite3
+phishing_detection.db
+phishing.db
+phishing_db.sqlite
+*_phishing_report.csv
+phishing_report*.csv
+screenshots/
+logos/
+
+# Bundled native binaries and other generated runtime files
+*.dll
+*.log
